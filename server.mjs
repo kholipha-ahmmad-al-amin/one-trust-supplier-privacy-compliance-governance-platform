@@ -1,0 +1,1 @@
+import express from'express';import{privacy}from'./domain.mjs';const d=privacy(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',records:d.records.length}));const p=Number(process.env.PRIVACY_PORT)||20900;a.listen(p,'0.0.0.0',()=>console.log(`Privacy compliance service on 0.0.0.0:${p}`));
